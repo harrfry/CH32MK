@@ -54,17 +54,19 @@ const pin_t col_pins[] = COL_PINS;
 
 void print_matrix_task();
 
-
 int main(void)
 {
     SystemInit();
     NVIC_PriorityGroupConfig(NVIC_PriorityGroup_1);
     SysTick_Init();
     init_usb_clocks();
+    
     init_usb();
+    tud_task();
     
     init_matrix_pins(row_pins, col_pins);
     split_transport_init();
+    
     #ifdef SPLIT_HAND_PIN
     split_hand_by_pin();
     #endif
@@ -72,9 +74,9 @@ int main(void)
     while(1)
     {
 
-        split_side_update();
-
-        tud_task();
+        //split_side_update();
+        
+        
         matrix_scan_raw(row_pins, col_pins, matrix_raw);
         debounce(matrix_raw, matrix_debounced);
         if(is_master()) {
@@ -95,6 +97,7 @@ int main(void)
         }
 
         split_housekeeping_task(matrix_debounced, is_master());
+        
     }
 }
 

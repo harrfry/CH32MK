@@ -2,8 +2,8 @@
 
 #include "pins.h"
 
-#define ROW_PINS {B15, B14, B13, B12}
-#define COL_PINS {B3, A15, A14, A13, A10}
+#define ROW_PINS {B1, B0, A1, A0}
+#define COL_PINS {B7, B6, A7, A6, A5}
 
 #define MATRIX_ROWS 8
 #define MATRIX_COLS 5
@@ -21,8 +21,8 @@
 #define TAPPING_TERM_MS 185
 #define MOUSE_KEY_VELOCITY 5
 
-#define SPLIT_HAND_PIN A5
+//#define SPLIT_HAND_PIN A5
 
 #define ROW_OFFSET MATRIX_ROWS_PER_HALF
 
-#define MACRO_COUNT 1
+#define MACRO_COUNT 2
