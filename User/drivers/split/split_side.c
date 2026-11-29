@@ -4,7 +4,7 @@
 #include "split.h"
 
 static bool is_side_master = false;
-static bool is_side_left = false;
+static bool is_side_left = true;
 
 uint8_t local_row_offset = 0;
 uint8_t local_col_offset = 0;

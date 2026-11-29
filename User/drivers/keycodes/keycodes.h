@@ -79,7 +79,8 @@ typedef enum {
     MACRO_END = 0,
     MACRO_PRESS,
     MACRO_RELEASE,
-    MACRO_DELAY
+    MACRO_DELAY,
+    MACRO_STRING,
 } macro_opcode_t;
 
 // standard hid keycode occupies the least significant bits [0:7]
