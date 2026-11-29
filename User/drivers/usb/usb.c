@@ -5,6 +5,7 @@
 
 uint8_t keyboard_report[HID_REPORT_KEY_LIMIT] = {0};
 uint8_t modifiers_mask = 0;
+uint16_t consumer_report = 0;
 
 mouse_report_t mouse_report = {0};
 
@@ -183,12 +184,34 @@ void send_keyboard_report_to_host(void) {
   tud_hid_n_keyboard_report(0, 0, modifiers_mask, keyboard_report);
 }
 
-void send_mouse_report_to_host(void) {
+bool consumer_report_dirty = false;
+
+void set_consumer_report(uint16_t usage_code) {
+  if(consumer_report != usage_code) {
+    consumer_report = usage_code;
+    consumer_report_dirty = true;
+  }
+}
+
+void send_consumer_report_to_host(void) {
   if(tud_suspended()) {
     tud_remote_wakeup();
     return;
   }
-  tud_hid_n_mouse_report(1, 0, mouse_report.buttons, mouse_report.x, mouse_report.y
+  tud_hid_n_report(1, REPORT_ID_CONSUMER, &consumer_report, sizeof(consumer_report));
+}
+
+void send_mouse_report_to_host(void) {
+  if(consumer_report_dirty) {
+    send_consumer_report_to_host();
+    consumer_report_dirty = false;
+    return;
+  }
+  if(tud_suspended()) {
+    tud_remote_wakeup();
+    return;
+  }
+  tud_hid_n_mouse_report(1, REPORT_ID_MOUSE, mouse_report.buttons, mouse_report.x, mouse_report.y
                         , mouse_report.vert, mouse_report.hori);
   mouse_report.x = 0;
   mouse_report.y = 0;

@@ -32,3 +32,7 @@ void add_mouse_button_to_mouse_report(uint8_t button_mask);
 void remove_mouse_button_from_mouse_report(uint8_t button_mask);
 
 void add_mouse_movement_to_report(int8_t x, int8_t y, int8_t vert, int8_t hori);
+
+void set_consumer_report(uint16_t usage_code);
+
+void send_consumer_report_to_host(void);

@@ -17,6 +17,7 @@ void process_keyboard_queue(void) {
     uint8_t action_info = ((oldest->keycode >> 8) & 0x0F);
     uint8_t keycode = (uint8_t)(oldest->keycode);
     uint16_t macro_index = (oldest->keycode & 0x0FFF);
+    
 
     switch(keycode_action) {
         case ACT_NORMAL:
@@ -74,6 +75,14 @@ void process_keyboard_queue(void) {
             break;
         case ACT_MACRO:
             handle_macro(macro_index, oldest);
+            break;
+        case ACT_CONSUMER:
+            if(oldest->type == EVENT_PRESS) {
+                set_consumer_report(macro_index);
+            } else {
+                set_consumer_report(0);
+            }
+            queue_pop_oldest();
             break;
 
 

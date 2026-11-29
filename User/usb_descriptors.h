@@ -34,4 +34,9 @@ enum
   ITF_NUM_TOTAL
 };
 
+enum {
+  REPORT_ID_MOUSE = 1,
+  REPORT_ID_CONSUMER = 2
+};
+
 #endif

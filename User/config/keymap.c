@@ -28,21 +28,49 @@
 #define HRM_I MT(MOD_LALT,   KC_I)
 #define HRM_O MT(MOD_LGUI,   KC_O)
 
-#define LT_ESC LT(1, KC_ESCAPE)
-#define LT_TAB LT(2, KC_TAB)
-#define LT_SPC LT(3, KC_SPACE)
+enum {
+    _BASE = 0,
+    _MEDIA,
+    _NAV,
+    _MOUSE,
+    _SYM,
+    _NUM,
+    _FUN
+}
 
-#define LT_ENT LT(4, KC_ENTER)
-#define LT_BSP LT(5, KC_BACKSPACE)
-#define LT_DEL LT(6, KC_DELETE)
+#define LT_ESC LT(_MEDIA, KC_ESCAPE)
+#define LT_TAB LT(_NAV, KC_TAB)
+#define LT_SPC LT(_MOUSE, KC_SPACE)
+
+#define LT_ENT LT(_SYM, KC_ENTER)
+#define LT_BSP LT(_NUM, KC_BACKSPACE)
+#define LT_DEL LT(_FUN, KC_DELETE)
 
 const uint16_t keymap[][MATRIX_ROWS][MATRIX_COLS] = {
-    [0] = LAYOUT(
+    [_BASE] = LAYOUT(
                 KC_Q, KC_W, KC_F, KC_P, KC_B, KC_J, KC_L, KC_U, KC_Y, KC_QUOTE,
         KC_Q, HRM_A, HRM_R, HRM_S, HRM_T, KC_G, KC_M, HRM_N, HRM_E, HRM_I, HRM_O, KC_QUOTE,
                 KC_Z, KC_X, KC_C, KC_D, KC_V, KC_K, KC_H, KC_COMMA, KC_DOT, KC_SLASH,
-                KC_ESCAPE, KC_TAB, KC_SPACE, KC_ENTER, KC_BACKSPACE, KC_DELETE
+                        LT_ESC, LT_TAB, LT_SPC, LT_ENT, LT_BSP, LT_DEL
     ),
+    [_MEDIA] = LAYOUT(
+                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_PREV, KC_VOLDN, KC_MUTE, KC_VOLUP, KC_NEXT, KC_PREV, KC_VOLDN, KC_MUTE, KC_VOLUP, KC_NEXT, KC_TRNS,
+                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
+                                    KC_TRNS, KC_PP, KC_STOP, KC_STOP, KC_PP, KC_TRNS
+    ),
+    [_NAV] = LAYOUT(
+                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+         KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_TRNS, KC_CAPS_LOCK, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_TRNS,
+                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+                            KC_TRNS, KC_TRNS, KC_TRNS, KC_ENTER, KC_BACKSPACE, KC_TRNS
+    ),
+    [_MOUSE] = LAYOUT(
+                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+        KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_TRNS, KC_TRNS, MS_LEFT, MS_DOWN, MS_UP, MS_RIGHT, KC_TRNS,
+                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+                            KC_TRNS, KC_TRNS, KC_TRNS, MS_BTN1, MS_BTN2, MS_BTN3
+    )
 };
 
 const uint32_t macro1[] = {

@@ -1,6 +1,7 @@
 #pragma once
 
 #include <stdint.h>
+#include "class/hid/hid.h"
 
 typedef enum {
     ACT_NORMAL = 0,
@@ -14,6 +15,7 @@ typedef enum {
     ACT_TRANSPARENT,
     ACT_MOD_AND_KEYCODE,
     ACT_MACRO,
+    ACT_CONSUMER
 } action_type;  // this occupies the top 4 bits [15:12]
 
 typedef enum {
@@ -106,6 +108,14 @@ typedef enum {
 
 #define KC_NONE             0x00
 #define KC_TRNS             (uint16_t)(ACT_TRANSPARENT << 12)
+
+#define KC_VOLUP            (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_VOLUME_INCREMENT)
+#define KC_VOLDN            (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_VOLUME_DECREMENT)
+#define KC_PP               (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_PLAY_PAUSE)
+#define KC_STOP             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_STOP)
+#define KC_MUTE             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_MUTE)
+#define KC_PREV             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_SCAN_PREVIOUS_TRACK)
+#define KC_NEXT             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_SCAN_NEXT_TRACK)
 
 #define KC_A                0x04
 #define KC_B                0x05

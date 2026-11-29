@@ -61,7 +61,8 @@ uint8_t const *tud_descriptor_device_cb(void) {
 // HID Report Descriptors
 //--------------------------------------------------------------------+
 uint8_t const desc_hid_keyboard_report[] = {TUD_HID_REPORT_DESC_KEYBOARD()};
-uint8_t const desc_hid_mouse_report[]    = {TUD_HID_REPORT_DESC_MOUSE()};
+uint8_t const desc_hid_mouse_report[]    = {TUD_HID_REPORT_DESC_MOUSE(HID_REPORT_ID(REPORT_ID_MOUSE)),
+TUD_HID_REPORT_DESC_CONSUMER(HID_REPORT_ID(REPORT_ID_CONSUMER))};
 
 uint8_t const *tud_hid_descriptor_report_cb(uint8_t instance) {
   return (instance == 0) ? desc_hid_keyboard_report : desc_hid_mouse_report;
@@ -95,7 +96,7 @@ uint8_t const desc_configuration[] = {
 
   // 3. HID Mouse Descriptor (Interface 3)
   TUD_HID_DESCRIPTOR(
-      ITF_NUM_MOUSE, 0, HID_ITF_PROTOCOL_MOUSE, sizeof(desc_hid_mouse_report), EPNUM_MOUSE, CFG_TUD_HID_EP_BUFSIZE,
+      ITF_NUM_MOUSE, 0, HID_ITF_PROTOCOL_NONE, sizeof(desc_hid_mouse_report), EPNUM_MOUSE, CFG_TUD_HID_EP_BUFSIZE,
       1)
 };
 
