@@ -5,8 +5,8 @@
 #include "split_side.h"
 #include <stdio.h>
 
-#define CHARGE_DELAY_36() __asm__ volatile (".rept 36 \n\t nop \n\t .endr")
-#define CHARGE_DELAY_144() __asm__ volatile (".rept 144 \n\t nop \n\t .endr")
+#define CHARGE_DELAY_36() __asm__ volatile (".rept 180 \n\t nop \n\t .endr")
+#define CHARGE_DELAY_144() __asm__ volatile (".rept 720 \n\t nop \n\t .endr")
 
 #ifndef MATRIX_ROWS_PER_HALF
 #define MATRIX_ROWS_PER_HALF MATRIX_ROWS

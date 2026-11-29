@@ -17,7 +17,7 @@ void handle_layer_tap(key_event_t *oldest) {
 
     if(oldest->type == EVENT_RELEASE) {
         uint32_t *layers = get_layer_mask();
-        if(*layers & (1 << action_info)) {
+        if(*layers & (1U << action_info)) {
             layer_off(action_info);
             queue_pop_oldest();
             return;
@@ -47,6 +47,7 @@ void handle_layer_tap(key_event_t *oldest) {
                 }
             }
         }
+
         if((current_time - timestamp) >= TAPPING_TERM_MS) {
             layer_on(action_info);
             queue_pop_oldest();
