@@ -36,7 +36,7 @@ enum {
     _SYM,
     _NUM,
     _FUN
-}
+};
 
 #define LT_ESC LT(_MEDIA, KC_ESCAPE)
 #define LT_TAB LT(_NAV, KC_TAB)
