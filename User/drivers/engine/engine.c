@@ -119,6 +119,7 @@ void process_keyboard_queue(void) {
 
 
         default:
+            queue_pop_oldest();
             break;
     }
 }
