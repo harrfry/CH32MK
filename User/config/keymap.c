@@ -84,7 +84,7 @@ const uint16_t keymap[][MATRIX_ROWS][MATRIX_COLS] = {
                         KC_DOT, KC_0, KC_MINUS, KC_TRNS, KC_TRNS, KC_TRNS
     ),
     [_FUN] = LAYOUT(
-                    KC_F12, KC_F7, KC_F8, KC_F9, KC_PRINT_SCREEN, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+                    KC_F12, KC_F7, KC_F8, KC_F9, KC_PRINT_SCREEN, KC_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_F11, KC_F4, KC_F5, KC_F6, KC_SCROLL_LOCK, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
                     KC_F10, KC_F1, KC_F2, KC_F3, KC_PAUSE, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
                                     KC_MENU, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS

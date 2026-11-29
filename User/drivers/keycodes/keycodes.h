@@ -15,7 +15,8 @@ typedef enum {
     ACT_TRANSPARENT,
     ACT_MOD_AND_KEYCODE,
     ACT_MACRO,
-    ACT_CONSUMER
+    ACT_CONSUMER,
+    ACT_BOOT
 } action_type;  // this occupies the top 4 bits [15:12]
 
 typedef enum {
@@ -108,6 +109,7 @@ typedef enum {
 
 #define KC_NONE             0x00
 #define KC_TRNS             (uint16_t)(ACT_TRANSPARENT << 12)
+#define KC_BOOT             (uint16_t)(ACT_BOOT << 12)
 
 #define KC_VOLUP            (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_VOLUME_INCREMENT)
 #define KC_VOLDN            (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_VOLUME_DECREMENT)

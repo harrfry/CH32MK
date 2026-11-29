@@ -45,7 +45,7 @@
 				"stop_on_first_build_error": true,
 				"pre_script": "",
 				"pre_script_description": "",
-				"post_script": "",
+				"post_script": "riscv64-elf-objcopy -I ihex -O binary CH32MK.hex CH32MK.bin",
 				"post_script_description": "",
 				"excludeResources": [
 					"${project}/Startup/startup_ch32v20x_D8W.S",

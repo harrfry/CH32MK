@@ -10,6 +10,14 @@
 #include "macro.h"
 #include <stdio.h>
 
+void enter_bootloader(void) {
+    RCC->APB1PCENR |= RCC_APB1Periph_BKP | RCC_APB1Periph_PWR;
+    PWR->CTLR |= (1 << 8);
+    BKP->DATAR10 = 0x624c;
+    NVIC_SystemReset();
+    while(1);
+}
+
 
 void process_keyboard_queue(void) {
     if(queue_is_empty()) return;
@@ -104,6 +112,9 @@ void process_keyboard_queue(void) {
                 set_consumer_report(0);
             }
             queue_pop_oldest();
+            break;
+        case ACT_BOOT:
+            enter_bootloader();
             break;
 
 
