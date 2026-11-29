@@ -43,10 +43,10 @@ void macro_task(uint32_t current_ms) {
 
     switch(op) {
         case MACRO_PRESS:
-            queue_push(arg, 0, 0, EVENT_PRESS, current_ms);
+            queue_push(arg, 0xFF, 0xFF, EVENT_PRESS, current_ms);
             break;
         case MACRO_RELEASE:
-            queue_push(arg, 0, 0, EVENT_RELEASE, current_ms);
+            queue_push(arg, 0xFF, 0xFF, EVENT_RELEASE, current_ms);
             break;
         case MACRO_DELAY:
             runner.next_tick_ms = current_ms + arg;

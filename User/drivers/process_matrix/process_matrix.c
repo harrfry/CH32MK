@@ -31,7 +31,7 @@ void process_matrix_changed(volatile bool matrix_debounced[MATRIX_ROWS][MATRIX_C
 
                 queue_push(keycode, r, c, EVENT_RELEASE, current_time);
 
-                active_keys[r][c] = 0;
+                
 
             }
 

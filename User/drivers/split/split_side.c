@@ -3,7 +3,7 @@
 #include "config.h"
 #include "split.h"
 
-static bool is_side_master = true;
+static bool is_side_master = false;
 static bool is_side_left = true;
 
 uint8_t local_row_offset = 0;

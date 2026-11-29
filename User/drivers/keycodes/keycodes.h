@@ -116,6 +116,7 @@ typedef enum {
 #define KC_MUTE             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_MUTE)
 #define KC_PREV             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_SCAN_PREVIOUS_TRACK)
 #define KC_NEXT             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_SCAN_NEXT_TRACK)
+#define KC_MENU             (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_MENU)
 
 #define KC_A                0x04
 #define KC_B                0x05

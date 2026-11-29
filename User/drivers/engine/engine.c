@@ -1,4 +1,5 @@
 #include "process_keymap.h"
+#include "process_matrix.h"
 #include "keycodes.h"
 #include "usb.h"
 #include "events.h"
@@ -7,12 +8,32 @@
 #include "mod_tap.h"
 #include "mouse.h"
 #include "macro.h"
+#include <stdio.h>
 
 
 void process_keyboard_queue(void) {
     if(queue_is_empty()) return;
 
     key_event_t *oldest = queue_peek_oldest();
+    
+    bool from_macro = (oldest->matrix_row == 0xFF);
+
+    if(!from_macro) {
+
+        uint16_t keycode_check = get_effective_keycode(oldest->matrix_row, oldest->matrix_col);
+
+        if(oldest->type == EVENT_PRESS) {
+            if(oldest->keycode != keycode_check) {
+                oldest->keycode = keycode_check;
+                active_keys[oldest->matrix_row][oldest->matrix_col] = keycode_check;
+            }
+        } else {
+            oldest->keycode = active_keys[oldest->matrix_row][oldest->matrix_col];
+            active_keys[oldest->matrix_row][oldest->matrix_col] = 0;
+        }
+
+    }
+
     uint8_t keycode_action = (oldest->keycode >> 12);
     uint8_t action_info = ((oldest->keycode >> 8) & 0x0F);
     uint8_t keycode = (uint8_t)(oldest->keycode);
