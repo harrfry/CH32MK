@@ -57,7 +57,7 @@ void print_matrix_task();
 
 
 #ifndef MASTER_DETECTION_TIMEOUT_MS
-#define MASTER_DETECTION_TIMEOUT_MS 500
+#define MASTER_DETECTION_TIMEOUT_MS 750
 #endif
 
 int main(void)

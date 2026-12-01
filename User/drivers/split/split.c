@@ -22,7 +22,8 @@ volatile uint8_t tx_tail = 0;
 const pin_t soft_serial_pin = SOFT_SERIAL_PIN;
 
 #ifndef SOFT_SERIAL_BAUD
-#define SOFT_SERIAL_BAUD 57600
+// pushing the baud any higher than this and things get weird and unreliable
+#define SOFT_SERIAL_BAUD 57600 
 #endif
 
 #define SOFT_TICKS_PER_BIT  (SystemCoreClock / SOFT_SERIAL_BAUD)
