@@ -102,9 +102,12 @@
 #define CFG_TUD_VENDOR            0
 
 // HID buffer size Should be sufficient to hold ID (if any) + Data
+#define CFG_TUD_TASK_QUEUE_SZ 64
 #define CFG_TUD_HID_EP_BUFSIZE    16
-#define CFG_TUD_CDC_RX_BUFSIZE    64
-#define CFG_TUD_CDC_TX_BUFSIZE    64
+#define CFG_TUD_CDC_RX_BUFSIZE    16
+#define CFG_TUD_CDC_TX_BUFSIZE    16
+#define CFG_TUD_FSDEV_DOUBLE_BUFFERED 0
+
 
 #ifdef __cplusplus
  }

@@ -11,11 +11,21 @@
 #include <stdio.h>
 
 void enter_bootloader(void) {
+    // 1. Enable PWR and BKP clocks on APB1
     RCC->APB1PCENR |= RCC_APB1Periph_BKP | RCC_APB1Periph_PWR;
+    (void)RCC->APB1PCENR;
+
+    // 2. Disable backup domain write protection
     PWR->CTLR |= (1 << 8);
+    (void)PWR->CTLR;
+
+    // 3. Write 'bL' magic value to BKP->DATAR10
     BKP->DATAR10 = 0x624c;
+    while (BKP->DATAR10 != 0x624c) {
+        BKP->DATAR10 = 0x624c;
+    }
     NVIC_SystemReset();
-    while(1);
+    while (1);
 }
 
 
@@ -24,6 +34,7 @@ void process_keyboard_queue(void) {
 
     key_event_t *oldest = queue_peek_oldest();
     
+    
     bool from_macro = (oldest->matrix_row == 0xFF);
 
     if(!from_macro) {
@@ -31,16 +42,14 @@ void process_keyboard_queue(void) {
         uint16_t keycode_check = get_effective_keycode(oldest->matrix_row, oldest->matrix_col);
 
         if(oldest->type == EVENT_PRESS) {
-            if(oldest->keycode != keycode_check) {
-                oldest->keycode = keycode_check;
-                active_keys[oldest->matrix_row][oldest->matrix_col] = keycode_check;
-            }
+            oldest->keycode = keycode_check;
+            active_keys[oldest->matrix_row][oldest->matrix_col] = keycode_check;
         } else {
             oldest->keycode = active_keys[oldest->matrix_row][oldest->matrix_col];
-            active_keys[oldest->matrix_row][oldest->matrix_col] = 0;
         }
 
     }
+    
 
     uint8_t keycode_action = (oldest->keycode >> 12);
     uint8_t action_info = ((oldest->keycode >> 8) & 0x0F);

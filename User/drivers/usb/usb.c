@@ -12,21 +12,24 @@ mouse_report_t mouse_report = {0};
 int _write(int fd, char *ptr, int len) {
     (void)fd;
     if (!tud_cdc_connected()) {
-        /* Host port not open ?? drop the data to avoid blocking */
         return len;
     }
 
     int written = 0;
     while (written < len) {
-        /* Write as many bytes as the FIFO can accept right now */
+        if (!tud_cdc_connected()) {
+            /* Host disconnected mid-write -> abort immediately */
+            tud_cdc_write_clear();
+            return len;
+        }
+
         uint32_t available = tud_cdc_write_available();
         if (available == 0) {
-            /* FIFO is full ?? flush what we have and wait for space */
             tud_cdc_write_flush();
-            /* Run the TinyUSB task so the transfer can complete */
             tud_task();
             continue;
         }
+
         uint32_t to_write = (uint32_t)(len - written);
         if (to_write > available) to_write = available;
         written += (int)tud_cdc_write(ptr + written, to_write);
@@ -35,14 +38,20 @@ int _write(int fd, char *ptr, int len) {
     return len;
 }
 
-__attribute__((interrupt("WCH-Interrupt-fast"))) __attribute__((used)) void USB_LP_CAN1_RX0_IRQHandler(void) 
+
+__attribute__((interrupt)) __attribute__((used)) void USB_LP_CAN1_RX0_IRQHandler(void) 
 {
     tud_int_handler(0); 
 }
 
-__attribute__((interrupt("WCH-Interrupt-fast"))) __attribute__((used)) void USB_HP_CAN1_TX_IRQHandler(void) 
+__attribute__((interrupt)) __attribute__((used)) void USB_HP_CAN1_TX_IRQHandler(void) 
 {
     tud_int_handler(0); 
+}
+
+
+__attribute__((interrupt)) void USBWakeUp_IRQHandler(void) {
+    tud_int_handler(0);
 }
 
 void init_usb_clocks(void) {
@@ -130,7 +139,7 @@ void tud_cdc_line_state_cb(uint8_t itf, bool dtr, bool rts) {
   if (dtr) {
     // Terminal connected
   } else {
-    // Terminal disconnected
+    tud_cdc_write_clear();
   }
 }
 
@@ -232,4 +241,14 @@ void add_mouse_movement_to_report(int8_t x, int8_t y, int8_t vert, int8_t hori) 
   mouse_report.y += y;
   mouse_report.vert += vert;
   mouse_report.hori += hori;
+}
+
+void clear_reports(void) {
+  memset(keyboard_report, 0, sizeof(keyboard_report));
+  modifiers_mask = 0;
+  mouse_report.x = 0;
+  mouse_report.y = 0;
+  mouse_report.vert = 0;
+  mouse_report.hori = 0;
+  mouse_report.buttons = 0;
 }

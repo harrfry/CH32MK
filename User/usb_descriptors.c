@@ -87,7 +87,7 @@ uint8_t const desc_configuration[] = {
 
   // 1. CDC Serial Descriptor (Uses Interface 0 & 1 internally via ITF_NUM_CDC)
   TUD_CDC_DESCRIPTOR(
-      ITF_NUM_CDC, 0, EPNUM_CDC_NOTIF, 8, EPNUM_CDC_OUT, EPNUM_CDC_IN, 64),
+      ITF_NUM_CDC, 0, EPNUM_CDC_NOTIF, 8, EPNUM_CDC_OUT, EPNUM_CDC_IN, 8),
 
   // 2. HID Keyboard Descriptor (Interface 2)
   TUD_HID_DESCRIPTOR(

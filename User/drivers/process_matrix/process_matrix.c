@@ -19,8 +19,8 @@ void process_matrix_changed(volatile bool matrix_debounced[MATRIX_ROWS][MATRIX_C
 
             if(current && !previous) { // this is a press
                 uint16_t keycode = get_effective_keycode(r, c);
-                if(keycode == 0) continue;
                 active_keys[r][c] = keycode;
+                if(keycode == 0) continue;
                 queue_push(keycode, r, c, EVENT_PRESS, current_time);
             }
 

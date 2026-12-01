@@ -31,6 +31,7 @@
 #include "engine/mouse/mouse.h"
 #include "engine/macro/macro.h"
 #include "split_side.h"
+#include "systick.h"
 
 /* Global typedef */
 
@@ -55,6 +56,10 @@ const pin_t col_pins[] = COL_PINS;
 void print_matrix_task();
 
 
+#ifndef MASTER_DETECTION_TIMEOUT_MS
+#define MASTER_DETECTION_TIMEOUT_MS 500
+#endif
+
 int main(void)
 {
     SystemInit();
@@ -64,16 +69,28 @@ int main(void)
     init_usb();
     
     init_matrix_pins(row_pins, col_pins);
-    split_transport_init();
+    
     
     #ifdef SPLIT_HAND_PIN
     split_hand_by_pin();
     #endif
 
+    uint32_t init_time = sys_ticks_ms;
+    
+    while(sys_ticks_ms - init_time <= MASTER_DETECTION_TIMEOUT_MS) {
+        split_side_update();
+        tud_task();
+        if(is_master()) break;
+    }
+
+    #ifdef SPLIT_KEYBOARD
+    split_transport_init();
+    #endif
+        
+
     while(1)
     {
-
-        split_side_update();
+        
 
         tud_task();
         matrix_scan_raw(row_pins, col_pins, matrix_raw);
@@ -91,6 +108,7 @@ int main(void)
                 send_mouse_report_to_host();
                 tud_task();
             }
+            //print_matrix_task();
         } else {
             slave_process_matrix(matrix_debounced, matrix_previous);
         }

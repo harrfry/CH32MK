@@ -4,7 +4,7 @@
 #include "split.h"
 
 static bool is_side_master = false;
-static bool is_side_left = true;
+static bool is_side_left = false;
 
 uint8_t local_row_offset = 0;
 uint8_t local_col_offset = 0;
@@ -43,7 +43,7 @@ void split_hand_by_pin(void) {
 }
 #endif
 
-void split_side_update(void) {
+void split_side_update() {
     update_split_master();
 
     if(!is_side_master) {
