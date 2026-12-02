@@ -89,7 +89,7 @@ typedef enum {
 #define LT(layer, keycode)      (uint16_t)(ACT_LAYER_TAP << 12 | layer << 8 | keycode)
 #define MOD(mod_mask)           (uint16_t)(ACT_MODIFIER << 12 | mod_mask)
 #define MSBTN(mask)             (uint16_t)(ACT_MOUSE_BUTTON << 12 | mask)
-#define MSMV(action)         (uint16_t)(ACT_MOUSE_MOVEMENT << 12 | action)
+#define MSMV(action)            (uint16_t)(ACT_MOUSE_MOVEMENT << 12 | action)
 #define MO(layer)               (uint16_t)(ACT_LAYER_MO << 12 | layer << 8)
 #define TG(layer)               (uint16_t)(ACT_LAYER_TG << 12 | layer << 8)
 #define LSFT(keycode)           (uint16_t)(ACT_MOD_AND_KEYCODE << 12 | MOD_LSFT << 8 | keycode)
@@ -105,6 +105,7 @@ typedef enum {
 #define RELEASE(keycode)        (uint32_t)(MACRO_RELEASE << 24 | keycode)
 #define DELAY(ms)               (uint32_t)(MACRO_DELAY << 24 | ms)
 #define END                     (uint32_t)(MACRO_END)
+#define MACRO_SEND_STRING(idx)  (uint32_t)(MACRO_STRING << 24 | (uint16_t)(idx))
 #define TAP(kc)                 PRESS(kc), DELAY(2), RELEASE(kc), DELAY(2)
 
 

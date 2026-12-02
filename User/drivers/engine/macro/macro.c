@@ -10,6 +10,10 @@
 #define MACRO_COUNT 0
 #endif
 
+#ifndef MACRO_STRING_COUNT
+#define MACRO_STRING_COUNT 0
+#endif
+
 const uint16_t string_lut[128] = {
     // Control Characters
     ['\b'] = KC_BACKSPACE,
@@ -144,6 +148,8 @@ void handle_macro(uint16_t index, key_event_t *oldest) {
     }
     if(index < MACRO_COUNT) {
         runner.ptr = macros[index];
+        runner.str_ptr = NULL;
+        runner.str_release = false;
         runner.next_tick_ms = sys_ticks_ms;
     }
     queue_pop_oldest();
@@ -154,7 +160,7 @@ void macro_task(uint32_t current_ms) {
     if(!runner.ptr) return;
     if((int32_t)(current_ms - runner.next_tick_ms) < 0) return;
 
-/*
+
     if(runner.str_ptr) {
         uint8_t ch = (uint8_t)(*runner.str_ptr);
         if(ch == '\0') {
@@ -181,7 +187,7 @@ void macro_task(uint32_t current_ms) {
         runner.next_tick_ms = current_ms + STRING_CHAR_DELAY_MS;
         return;
     }
-    */
+    
 
     uint32_t item = *runner.ptr;
     uint8_t op = (uint8_t)(item >> 24);
@@ -193,6 +199,13 @@ void macro_task(uint32_t current_ms) {
     }
 
     switch(op) {
+        case MACRO_STRING:
+            if(arg < MACRO_STRING_COUNT && macro_strings[arg] != NULL) {
+                runner.str_ptr = macro_strings[arg];
+                runner.str_release = false;
+                runner.next_tick_ms = current_ms;
+            }
+            return;
         case MACRO_PRESS:
             queue_push(arg, 0xFF, 0xFF, EVENT_PRESS, current_ms);
             break;

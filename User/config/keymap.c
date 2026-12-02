@@ -92,20 +92,14 @@ const uint16_t keymap[][MATRIX_ROWS][MATRIX_COLS] = {
 };
 
 const uint32_t macro1[] = {
-    TAP(KC_G), TAP(KC_I), TAP(KC_T), TAP(KC_SPACE), TAP(KC_A), TAP(KC_D), TAP(KC_D),
-    TAP(KC_SPACE), TAP(KC_DOT), TAP(KC_SPACE), TAP(LSFT(KC_7)), TAP(LSFT(KC_7)), 
-    TAP(KC_SPACE), TAP(KC_G), TAP(KC_I), TAP(KC_T), TAP(KC_SPACE), TAP(KC_C), TAP(KC_O),
-    TAP(KC_M), TAP(KC_M), TAP(KC_I), TAP(KC_T), TAP(KC_SPACE), TAP(KC_MINUS), TAP(KC_M), TAP(KC_SPACE), TAP(LSFT(KC_2)),
-    TAP(LSFT(KC_2)), TAP(KC_LEFT), END
+    MACRO_SEND_STRING(0), END,
 };
 
-const uint32_t macro_lsft_lctl[] = {
-    PRESS(KC_LSFT), PRESS(KC_LCTL), PRESS(KC_C), RELEASE(KC_LSFT), 
-    DELAY(5), RELEASE(KC_LCTL), RELEASE(KC_C)
+const char *const macro_strings[] = {
+    [0] = "git add . && git commit -m \"\"",
 };
 
 //const uint32_t macro1[] = {TAP(KC_H), TAP(KC_E), TAP(KC_L), TAP(KC_L), TAP(KC_O), END};
 const uint32_t * const macros[MACRO_COUNT] = {
     [0] = macro1,
-    [1] = macro_lsft_lctl
 };
