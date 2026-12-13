@@ -106,11 +106,13 @@ typedef enum {
 #define DELAY(ms)               (uint32_t)(MACRO_DELAY << 24 | ms)
 #define END                     (uint32_t)(MACRO_END)
 #define MACRO_SEND_STRING(idx)  (uint32_t)(MACRO_STRING << 24 | (uint16_t)(idx))
+#define MACRO_SEQ(...)          (const uint32_t[]){ __VA_ARGS__, END }
 #define TAP(kc)                 PRESS(kc), DELAY(2), RELEASE(kc), DELAY(2)
 
 
 #define KC_NONE             0x00
 #define KC_TRNS             (uint16_t)(ACT_TRANSPARENT << 12)
+#define _______             KC_TRNS
 #define KC_BOOT             (uint16_t)(ACT_BOOT << 12)
 
 #define KC_VOLUP            (uint16_t)(ACT_CONSUMER << 12 | HID_USAGE_CONSUMER_VOLUME_INCREMENT)

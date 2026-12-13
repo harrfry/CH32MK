@@ -54,45 +54,41 @@ const uint16_t keymap[][MATRIX_ROWS][MATRIX_COLS] = {
                         LT_ESC, LT_TAB, LT_SPC, LT_ENT, LT_BSP, LT_DEL
     ),
     [_MEDIA] = LAYOUT(
-                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_PREV, KC_VOLDN, KC_MUTE, KC_VOLUP, KC_NEXT, KC_PREV, KC_VOLDN, KC_MUTE, KC_VOLUP, KC_NEXT, KC_TRNS,
-                 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, 
-                                    KC_TRNS, KC_PP, KC_STOP, KC_STOP, KC_PP, KC_TRNS
+                 _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+        _______, KC_PREV, KC_VOLDN, KC_MUTE, KC_VOLUP, KC_NEXT, KC_PREV, KC_VOLDN, KC_MUTE, KC_VOLUP, KC_NEXT, _______,
+                 _______, _______, _______, _______, _______, _______, _______, _______, _______, _______, 
+                                    _______, KC_PP, KC_STOP, KC_STOP, KC_PP, _______
     ),
     [_NAV] = LAYOUT(
-                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-         KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_TRNS, KC_CAPS_LOCK, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, KC_TRNS,
-                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_INSERT, KC_HOME, KC_PAGE_DOWN, KC_PAGE_UP, KC_END,
-                            KC_TRNS, KC_TRNS, KC_TRNS, KC_ENTER, KC_BACKSPACE, KC_TRNS
+                _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+         _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, _______, KC_CAPS_LOCK, KC_LEFT, KC_DOWN, KC_UP, KC_RIGHT, _______,
+                _______, _______, _______, _______, _______, KC_INSERT, KC_HOME, KC_PAGE_DOWN, KC_PAGE_UP, KC_END,
+                            _______, _______, _______, KC_ENTER, KC_BACKSPACE, _______
     ),
     [_MOUSE] = LAYOUT(
-                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_TRNS, KC_TRNS, MS_LEFT, MS_DOWN, MS_UP, MS_RIGHT, KC_TRNS,
-                KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, MS_SCRL, MS_SCDN, MS_SCUP, MS_SCRR,
-                            KC_TRNS, KC_TRNS, KC_TRNS, MS_BTN1, MS_BTN2, MS_BTN3
+                _______, _______, _______, _______, _______, _______, _______, _______, _______, _______,
+        _______, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, _______, _______, MS_LEFT, MS_DOWN, MS_UP, MS_RIGHT, _______,
+                _______, _______, _______, _______, _______, _______, MS_SCRL, MS_SCDN, MS_SCUP, MS_SCRR,
+                            _______, _______, _______, MS_BTN1, MS_BTN2, MS_BTN3
     ),
     [_SYM] = LAYOUT(
-                LSFT(KC_LEFT_BRACKET), LSFT(KC_7), LSFT(KC_8), LSFT(KC_9), LSFT(KC_RIGHT_BRACKET), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, LSFT(KC_SEMICOLON), LSFT(KC_4), LSFT(KC_5), LSFT(KC_6), LSFT(KC_EQUAL), KC_TRNS, KC_RSFT, KC_RCTL, KC_LALT, KC_LGUI, KC_TRNS,
-                KC_NONUS_HASH, LSFT(KC_1), LSFT(KC_2), LSFT(KC_3), LSFT(KC_NONUS_BACKSLASH), KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                        LSFT(KC_9), LSFT(KC_0), LSFT(KC_MINUS), KC_TRNS, KC_TRNS, KC_TRNS
+                LSFT(KC_LEFT_BRACKET), LSFT(KC_7), LSFT(KC_8), LSFT(KC_9), LSFT(KC_RIGHT_BRACKET), _______, _______, _______, _______, _______,
+        _______, LSFT(KC_SEMICOLON), LSFT(KC_4), LSFT(KC_5), LSFT(KC_6), LSFT(KC_EQUAL), _______, KC_RSFT, KC_RCTL, KC_LALT, KC_LGUI, _______,
+                KC_NONUS_HASH, LSFT(KC_1), LSFT(KC_2), LSFT(KC_3), LSFT(KC_NONUS_BACKSLASH), _______, _______, _______, _______, _______,
+                        LSFT(KC_9), LSFT(KC_0), LSFT(KC_MINUS), _______, _______, _______
     ),
     [_NUM] = LAYOUT(
-                KC_LEFT_BRACKET, KC_7, KC_8, KC_9, KC_RIGHT_BRACKET, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_SEMICOLON, KC_4, KC_5, KC_6, KC_EQUAL, KC_TRNS, KC_RSFT, KC_RCTL, KC_LALT, KC_LGUI, KC_TRNS,
-                KC_GRAVE, KC_1, KC_2, KC_3, KC_NONUS_BACKSLASH, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                        KC_DOT, KC_0, KC_MINUS, KC_TRNS, KC_TRNS, KC_TRNS
+                KC_LEFT_BRACKET, KC_7, KC_8, KC_9, KC_RIGHT_BRACKET, _______, _______, _______, _______, _______,
+        _______, KC_SEMICOLON, KC_4, KC_5, KC_6, KC_EQUAL, _______, KC_RSFT, KC_RCTL, KC_LALT, KC_LGUI, _______,
+                KC_GRAVE, KC_1, KC_2, KC_3, KC_NONUS_BACKSLASH, _______, _______, _______, _______, _______,
+                        KC_DOT, KC_0, KC_MINUS, _______, _______, _______
     ),
     [_FUN] = LAYOUT(
-                    KC_F12, KC_F7, KC_F8, KC_F9, KC_PRINT_SCREEN, KC_BOOT, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_F11, KC_F4, KC_F5, KC_F6, KC_SCROLL_LOCK, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                    KC_F10, KC_F1, KC_F2, KC_F3, KC_PAUSE, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-                                    KC_MENU, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS
+                    KC_F12, KC_F7, KC_F8, KC_F9, KC_PRINT_SCREEN, KC_BOOT, _______, _______, _______, _______,
+        _______, KC_F11, KC_F4, KC_F5, KC_F6, KC_SCROLL_LOCK, _______, _______, _______, _______, _______, _______,
+                    KC_F10, KC_F1, KC_F2, KC_F3, KC_PAUSE, _______, _______, _______, _______, _______,
+                                    KC_MENU, _______, _______, _______, _______, _______
     )
-};
-
-const uint32_t macro1[] = {
-    MACRO_SEND_STRING(0), END,
 };
 
 const char *const macro_strings[] = {
@@ -101,5 +97,5 @@ const char *const macro_strings[] = {
 
 //const uint32_t macro1[] = {TAP(KC_H), TAP(KC_E), TAP(KC_L), TAP(KC_L), TAP(KC_O), END};
 const uint32_t * const macros[MACRO_COUNT] = {
-    [0] = macro1,
+    [0] = MACRO_SEQ(MACRO_SEND_STRING(0))
 };
